@@ -55,4 +55,10 @@ class TziakDefaultsTest {
 
     @Test
     fun screenStaysOnInThePlayer() = assertEquals(KeepScreenOnMode.PLAYER, fresh.keepScreenOnMode)
+
+    @Test
+    fun paletteStaysAsChosen() = assertEquals(ThemePaletteStyle.TONAL_SPOT, fresh.themePaletteStyle)
+
+    @Test
+    fun carSearchStartsARadio() = assertEquals(AutomotiveSongPlaybackMode.RADIO, fresh.androidAutoSongPlaybackMode)
 }
