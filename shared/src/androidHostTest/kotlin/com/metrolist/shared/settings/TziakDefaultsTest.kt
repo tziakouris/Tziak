@@ -52,4 +52,7 @@ class TziakDefaultsTest {
 
     @Test
     fun youtubeCanvasQualityIsAuto() = assertEquals(MusicVideoQuality.AUTO, fresh.youtubeCanvasQuality)
+
+    @Test
+    fun screenStaysOnInThePlayer() = assertEquals(KeepScreenOnMode.PLAYER, fresh.keepScreenOnMode)
 }

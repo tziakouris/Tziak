@@ -608,7 +608,7 @@ class Settings(
     var enableLogging by preference(false)
     var sentryEnabled by preference(SentryEnabledKey, false)
     var blockScreenshots by preference(false)
-    var keepScreenOnMode by preference(KeepScreenOnMode.NEVER)
+    var keepScreenOnMode by preference(KeepScreenOnMode.PLAYER)
     var enableDiscordIntegration by preference(false)
     var discordRpcShowArtistIcon by preference(true)
     var discordAdvancedMode by preference(false)
