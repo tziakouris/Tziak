@@ -62,7 +62,7 @@ object CrashHandler {
             FatalCrashHandler(fallback) { thread, throwable ->
                 DebugLog.flush()
                 launch(context, record(context, throwable, thread))
-                Thread({ runCatching { Settings.shared.flush() } }, "CrashSettingsFlush").apply {
+                Thread({ val _ = runCatching { Settings.shared.flush() } }, "CrashSettingsFlush").apply {
                     isDaemon = true
                     start()
                     join(500)

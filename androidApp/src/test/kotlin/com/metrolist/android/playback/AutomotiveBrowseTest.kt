@@ -158,7 +158,7 @@ class AutomotiveBrowseTest {
         Settings.replaceSharedForTest(null)
     }
 
-    private fun library() = AutomotiveMediaLibrary(context, database, repository, rootPlaylistsOnly = false)
+    private fun library() = AutomotiveMediaLibrary(context, database, { emptySet() }, repository, rootPlaylistsOnly = false)
 
     @Test
     fun playlistsAreListedAToZIgnoringCase() =
@@ -191,7 +191,7 @@ class AutomotiveBrowseTest {
 
     @Test
     fun playlistsFolderAsksTheCarForBigGridCovers() {
-        val extras = AutomotiveMediaLibrary(context, database, repository).rootChildren().single().mediaMetadata.extras
+        val extras = AutomotiveMediaLibrary(context, database, { emptySet() }, repository).rootChildren().single().mediaMetadata.extras
         assertEquals(
             MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM,
             extras?.getInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE),
@@ -200,7 +200,7 @@ class AutomotiveBrowseTest {
 
     @Test
     fun rootShowsOnlyThePlaylistsFolder() {
-        val library = AutomotiveMediaLibrary(context, database, repository)
+        val library = AutomotiveMediaLibrary(context, database, { emptySet() }, repository)
         assertEquals(listOf(AutomotiveMediaIds.PLAYLISTS), library.rootChildren(childLimit = Int.MAX_VALUE).map { it.mediaId })
         assertEquals(listOf(AutomotiveMediaIds.PLAYLISTS), library.rootChildren().map { it.mediaId })
         assertEquals(listOf(AutomotiveMediaIds.PLAYLISTS), library.rootChildren(browsableOnly = false).map { it.mediaId })

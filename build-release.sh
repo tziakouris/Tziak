@@ -7,4 +7,4 @@ export KEYSTORE_PASSWORD="$STORE_PASSWORD"
 export JAVA_HOME="$HOME/Library/Java/JavaVirtualMachines/temurin-25.0.5.1.jdk/Contents/Home"
 cd "$(dirname "$0")"
 ./gradlew :androidApp:assembleRelease --console=plain
-ls -lh androidApp/build/outputs/apk/release/*.apk
+ls -lh androidApp/build/outputs/apk/standard/release/*.apk
